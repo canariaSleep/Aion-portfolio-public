@@ -111,7 +111,7 @@
 | HOBBY | 趣味 |
 | OTHER | その他 |
 
-## ProjectType
+## ProjectPeriod
 
 | Value | Description |
 |-|-|
