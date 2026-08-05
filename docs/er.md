@@ -3,16 +3,16 @@ erDiagram
 	Project ||--o{ Task: breakup
 	Project ||--o{ Research: kind
 	Idol ||--o{ FavoriteActivity: records
-    Group ||--o{ Idol: belong
-	User ||--o{ Task: have
-	User ||--o{ Goal: have
-	User ||--o{ Project: have
-    User ||--o{ FavoriteActivity: act
+    groups ||--o{ Idol: belong
+	users ||--o{ Task: have
+	users ||--o{ Goal: have
+	users ||--o{ Project: have
+    users ||--o{ FavoriteActivity: act
 
 	
-	User{
+	users{
 		UUID user_id PK
-		string user_name
+		string users_name
         timestamp deleted_at
 	}
 	
@@ -26,6 +26,7 @@ erDiagram
         int cost
         string memo
         UUID user_id FK
+		TIMESTAMPTZ act_date
         TIMESTAMP created_at
 		TIMESTAMP updated_at
         timestamp deleted_at
@@ -33,12 +34,16 @@ erDiagram
 	Idol{
 		UUID idol_id PK
 		string idol_name
-        UUID group_id FK
+        UUID groups_id FK
+		TIMESTAMP created_at
+		TIMESTAMP updated_at		
         timestamp deleted_at
 	}
-    Group{
-        UUID group_id PK
-        string group_name
+    groups{
+        UUID groups_id PK
+        string groups_name
+		TIMESTAMP created_at
+		TIMESTAMP updated_at
         timestamp deleted_at
     }
 	Goal{
@@ -46,7 +51,7 @@ erDiagram
 		string goal_name
 		date goal_deadline
         enum goal_type
-		bool completed
+		status goal_status
 		UUID  user_id FK
 		TIMESTAMP created_at
 		TIMESTAMP updated_at
@@ -57,8 +62,8 @@ Project{
 	UUID project_id PK
 	string project_name
 	date project_deadline
-	bool completed
-	enum ProjectPeriod
+	status project_status
+	enum project_period
 	UUID goal_id FK
 	TIMESTAMP created_at
 	TIMESTAMP updated_at
@@ -69,7 +74,7 @@ Task{
 	UUID task_id PK
 	string task_name
 	date task_deadline
-	bool completed
+	status task_status
 	UUID project_id FK
 	string description
 	int priority
@@ -96,8 +101,8 @@ AuditLog{
     string table_name
     UUID record_id
     enum action
-    jsonb old_date
-    jsonb new_date
+    jsonb old_data
+    jsonb new_data
     timestamp created_at
 }
 
