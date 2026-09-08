@@ -10,7 +10,12 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
-            .allowedOriginPatterns("http://localhost:3000", "https://*.vercel.app") 
+            // Vercel の個別ドメインとワイルドカード、ローカル環境を許可
+            .allowedOriginPatterns(
+                "http://localhost:3000",
+                "https://*.vercel.app",
+                "https://aion-mu-beryl.vercel.app"
+            )
             .allowedMethods("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
             .allowedHeaders("*")
             .allowCredentials(true);
