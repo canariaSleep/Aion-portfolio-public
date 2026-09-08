@@ -1,6 +1,6 @@
 import { Task, TaskCreateRequest } from '@/types/task';
 
-const API_BASE_URL = 'http://localhost:8080/api';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://aion-backend-2fgt.onrender.com';
 
 //task
 export async function getTasks(): Promise<Task[]> {
