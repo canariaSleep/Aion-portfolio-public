@@ -1,3 +1,14 @@
+export interface IdolGroupMembership {
+  membershipId?: string;
+  joinedAt?: string;
+  leftAt?: string;
+  groupName?: string;
+  group?: {
+    groupId?: string;
+    groupName?: string;
+  };
+}
+
 export interface Idol {
   idolId: string;
   idolName: string;
