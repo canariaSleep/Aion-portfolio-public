@@ -9,9 +9,9 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/api/**") // /api/配下の全エンドポイントを対象
-            .allowedOrigins("http://localhost:3000") // Next.jsのデフォルトURLを許可
-            .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+        registry.addMapping("/api/**")
+            .allowedOriginPatterns("http://localhost:3000", "https://*.vercel.app") 
+            .allowedMethods("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
             .allowedHeaders("*")
             .allowCredentials(true);
     }
