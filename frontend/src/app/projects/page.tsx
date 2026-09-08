@@ -161,7 +161,7 @@ export default function ProjectsPage() {
                     </div>
 
                     <button
-                      onClick={() => handleDelete(project.projectId)}
+                      onClick={() => handleDelete(project.projectId ||'')}
                       className="text-xs text-rose-400 hover:text-rose-300 hover:bg-rose-950/40 border border-rose-800/40 px-3 py-1.5 rounded-xl transition cursor-pointer font-sans"
                     >
                       削除
