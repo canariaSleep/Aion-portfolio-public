@@ -149,7 +149,7 @@ export default function ProjectsPage() {
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-semibold text-amber-300 bg-amber-400/10 border border-amber-400/20 px-2.5 py-0.5 rounded-full font-sans">
-                          {getPeriodLabel(project.period)}
+                          {getPeriodLabel(project.period || '')}
                         </span>
                         {tasks.length > 0 && (
                           <span className="text-xs font-mono text-amber-200/80 font-bold">
