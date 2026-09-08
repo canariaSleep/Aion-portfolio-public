@@ -62,3 +62,23 @@ Start PostgreSQL:
 
 ```bash
 docker compose up -d
+
+
+2026/08/05 15:37
+## Current Status
+
+### Backend
+- Spring Boot 4.1.0
+- Java 26
+- PostgreSQL 16
+- Flyway migration
+- Docker compose
+
+### Database
+- User management
+- Goal management
+- Project management
+- Task management
+- Research management
+- Favorite activity management
+- Audit log
