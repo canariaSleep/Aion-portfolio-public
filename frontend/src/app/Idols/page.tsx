@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 
+const API_BASE_URL = 'https://aion-backend-2fgt.onrender.com';
+
 export interface IdolGroup {
   groupId: string;
   groupName: string;
@@ -57,7 +59,7 @@ export default function IdolsPage() {
   const fetchIdols = async () => {
     try {
       setIsLoading(true);
-      const res = await fetch('/api/idols');
+      const res = await fetch(`${API_BASE_URL}/api/idols`);
       if (res.ok) {
         const data = await res.json();
         setIdols(data);
@@ -71,7 +73,8 @@ export default function IdolsPage() {
 
   const fetchGroups = async () => {
     try {
-      const res = await fetch('/api/groups');
+      // 修正: await を追加
+      const res = await fetch(`${API_BASE_URL}/api/groups`);
       if (res.ok) {
         const data = await res.json();
         setGroups(data);
@@ -109,7 +112,8 @@ export default function IdolsPage() {
         groupIds: selectedGroupIds,
       };
 
-      const res = await fetch('/api/idols', {
+      // 修正: バッククォートに変更
+      const res = await fetch(`${API_BASE_URL}/api/idols`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -152,7 +156,7 @@ export default function IdolsPage() {
         groupIds: selectedGroupIds,
       };
 
-      const res = await fetch(`/api/idols/${editingIdol.idolId}`, {
+      const res = await fetch(`${API_BASE_URL}/api/idols/${editingIdol.idolId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -172,7 +176,7 @@ export default function IdolsPage() {
   const handleDeleteIdol = async (idolId: string) => {
     if (!confirm('本当に削除しますか？')) return;
     try {
-      const res = await fetch(`/api/idols/${idolId}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE_URL}/api/idols/${idolId}`, { method: 'DELETE' });
       if (res.ok) await fetchIdols();
     } catch (error) {
       console.error('Error deleting idol:', error);
@@ -185,7 +189,8 @@ export default function IdolsPage() {
     if (!newGroupName.trim()) return;
 
     try {
-      const res = await fetch('/api/groups', {
+      // 修正: バッククォートに変更
+      const res = await fetch(`${API_BASE_URL}/api/groups`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ groupName: newGroupName }),
@@ -208,7 +213,7 @@ export default function IdolsPage() {
     if (!editingGroup || !editingGroup.groupName.trim()) return;
 
     try {
-      const res = await fetch(`/api/groups/${editingGroup.groupId}`, {
+      const res = await fetch(`${API_BASE_URL}/api/groups/${editingGroup.groupId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ groupName: editingGroup.groupName }),
@@ -227,7 +232,7 @@ export default function IdolsPage() {
   const handleDeleteGroup = async (groupId: string) => {
     if (!confirm('グループを削除しますか？（所属アイドルは削除されません）')) return;
     try {
-      const res = await fetch(`/api/groups/${groupId}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE_URL}/api/groups/${groupId}`, { method: 'DELETE' });
       if (res.ok) {
         await fetchGroups();
         await fetchIdols();
