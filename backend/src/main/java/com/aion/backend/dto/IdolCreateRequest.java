@@ -21,6 +21,8 @@ public class IdolCreateRequest {
 
     private LocalDate birthDate;
 
+    private LocalDate debutDate;
+
     @Size(max = 50, message = "Birthplace must be 50 characters or fewer.")
     private String birthplace;
 
@@ -45,6 +47,9 @@ public class IdolCreateRequest {
 
     public LocalDate getBirthDate() { return birthDate; }
     public void setBirthDate(LocalDate birthDate) { this.birthDate = birthDate; }
+
+    public LocalDate getDebutDate() { return debutDate; }
+    public void setDebutDate(LocalDate debutDate) { this.debutDate = debutDate; }
 
     public String getBirthplace() { return birthplace; }
     public void setBirthplace(String birthplace) { this.birthplace = birthplace; }

@@ -35,6 +35,9 @@ public class Idol extends BaseEntity {
     @Column(name = "birth_date")
     private LocalDate birthDate;
 
+    @Column(name = "debut_date")
+    private LocalDate debutDate;
+
     @Column(name = "birthplace", length = 50)
     private String birthplace;
 
@@ -62,6 +65,9 @@ public class Idol extends BaseEntity {
 
     public LocalDate getBirthDate() { return birthDate; }
     public void setBirthDate(LocalDate birthDate) { this.birthDate = birthDate; }
+
+    public LocalDate getDebutDate() { return debutDate; }
+    public void setDebutDate(LocalDate debutDate) { this.debutDate = debutDate; }
 
     public String getBirthplace() { return birthplace; }
     public void setBirthplace(String birthplace) { this.birthplace = birthplace; }

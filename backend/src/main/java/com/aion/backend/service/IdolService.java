@@ -40,6 +40,7 @@ public class IdolService {
         idol.setIdolName(request.getIdolName());
         idol.setMemberColor(request.getMemberColor());
         idol.setBirthDate(request.getBirthDate());
+        idol.setDebutDate(request.getDebutDate());
         idol.setBirthplace(request.getBirthplace());
         idol.setImageUrl(request.getImageUrl());
         idol.setSnsAccount(request.getSnsAccount());
@@ -73,6 +74,7 @@ public class IdolService {
         idol.setIdolName(request.getIdolName());
         idol.setMemberColor(request.getMemberColor());
         idol.setBirthDate(request.getBirthDate());
+        idol.setDebutDate(request.getDebutDate());
         idol.setBirthTime(request.getBirthTime());
         idol.setBirthplace(request.getBirthplace());
         idol.setImageUrl(request.getImageUrl());
@@ -111,6 +113,7 @@ public class IdolService {
             dto.setBirthDate(idol.getBirthDate());
             dto.setBirthTime(idol.getBirthTime());
             dto.setBirthplace(idol.getBirthplace());
+            dto.setDebutDate(idol.getDebutDate());
             dto.setImageUrl(idol.getImageUrl());
             dto.setSnsAccount(idol.getSnsAccount());
 

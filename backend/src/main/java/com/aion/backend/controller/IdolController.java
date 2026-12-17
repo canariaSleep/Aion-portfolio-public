@@ -34,7 +34,7 @@ public class IdolController {
         return ResponseEntity.created(location).body(createdIdol);
     }
     @PutMapping("/{idolId}")
-    public ResponseEntity<Idol> updateIdol(
+    public ResponseEntity<Idol> updateIdol( 
             @PathVariable UUID idolId,
             @Valid @RequestBody IdolCreateRequest request
     ) {

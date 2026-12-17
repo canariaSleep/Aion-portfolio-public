@@ -1,6 +1,9 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://aion-backend-2fgt.onrender.com';
 
 interface Task {
   taskId: string;
@@ -44,8 +47,8 @@ export default function HomePage() {
     try {
       setIsLoading(true);
       const [resTasks, resGoals] = await Promise.all([
-        fetch(`http://192.168.150.157:8080/api/tasks?userId=${currentUserId}`),
-        fetch(`http://192.168.150.157:8080/api/goals?userId=${currentUserId}`)
+        fetch(`${API_BASE_URL}/api/tasks?userId=${currentUserId}`),
+        fetch(`${API_BASE_URL}/api/goals?userId=${currentUserId}`)
       ]);
 
       if (resTasks.ok) setTasks(await resTasks.json());
@@ -64,7 +67,7 @@ export default function HomePage() {
     );
 
     try {
-      await fetch(`http://192.168.150.157:8080/api/tasks/${taskId}`, {
+      await fetch(`${API_BASE_URL}/api/tasks/${taskId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus }),
@@ -75,28 +78,31 @@ export default function HomePage() {
     }
   };
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const nextWeek = new Date(today);
-  nextWeek.setDate(today.getDate() + 7);
-
-  const currentYear = today.getFullYear();
-  const currentMonth = today.getMonth();
-
+  // 直近1週間のタスク抽出
   const upcomingTasks = useMemo(() => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const nextWeek = new Date(today);
+    nextWeek.setDate(today.getDate() + 7);
+
     return tasks.filter((t) => {
       if (!t.taskDeadline) return true;
       const d = new Date(t.taskDeadline);
       d.setHours(0, 0, 0, 0);
       return d >= today && d <= nextWeek;
     });
-  }, [tasks, today, nextWeek]);
+  }, [tasks]);
 
   const upcomingCompleted = upcomingTasks.filter((t) => t.status === 'DONE').length;
   const upcomingProgress = upcomingTasks.length > 0 ? Math.round((upcomingCompleted / upcomingTasks.length) * 100) : 0;
 
+  // 今月締切のプロジェクト抽出
   const monthlyProjects = useMemo(() => {
+    const today = new Date();
+    const currentYear = today.getFullYear();
+    const currentMonth = today.getMonth();
+
     const list: { goalName: string; project: Project }[] = [];
     goals.forEach((goal) => {
       (goal.projects || []).forEach((proj) => {
@@ -109,7 +115,7 @@ export default function HomePage() {
       });
     });
     return list;
-  }, [goals, currentYear, currentMonth]);
+  }, [goals]);
 
   const getPriorityBadge = (priority: number) => {
     switch (priority) {
@@ -122,6 +128,11 @@ export default function HomePage() {
     }
   };
 
+  const todayDateStr = useMemo(() => {
+    const today = new Date();
+    return `${today.getFullYear()} . ${String(today.getMonth() + 1).padStart(2, '0')} . ${String(today.getDate()).padStart(2, '0')}`;
+  }, []);
+
   return (
     <main className="min-h-screen bg-[#0f141d] text-slate-200 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto font-serif">
       {/* ヘッダー */}
@@ -131,7 +142,7 @@ export default function HomePage() {
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-100 mt-1 tracking-wide">✦ ダッシュボード</h1>
         </div>
         <div className="text-right text-xs text-slate-400 font-sans tracking-widest">
-          {today.getFullYear()} . {String(today.getMonth() + 1).padStart(2, '0')} . {String(today.getDate()).padStart(2, '0')}
+          {todayDateStr}
         </div>
       </header>
 
@@ -170,12 +181,12 @@ export default function HomePage() {
               月と星の導きのもと、「目標 ⊃ プロジェクト ⊃ タスク」の美しい調和を刻む。
             </p>
           </div>
-          <button
-            onClick={() => (window.location.href = '/goals')}
-            className="mt-5 w-full py-2.5 bg-amber-400/10 hover:bg-amber-400/20 text-amber-200 border border-amber-400/30 text-xs font-semibold rounded-xl transition cursor-pointer font-sans tracking-wider"
+          <Link
+            href="/goals"
+            className="mt-5 w-full py-2.5 bg-amber-400/10 hover:bg-amber-400/20 text-amber-200 border border-amber-400/30 text-xs font-semibold rounded-xl transition cursor-pointer font-sans tracking-wider text-center block"
           >
             ✦ 目標・タスクの整頓へ
-          </button>
+          </Link>
         </div>
       </section>
 

@@ -11,6 +11,7 @@ public class IdolResponseDto {
     private String memberColor;
     private LocalDate birthDate;
     private LocalTime birthTime;
+    private LocalDate debutDate;
     private String birthplace;
     private String imageUrl;
     private String snsAccount;
@@ -54,6 +55,9 @@ public class IdolResponseDto {
 
     public LocalDate getBirthDate() { return birthDate; }
     public void setBirthDate(LocalDate birthDate) { this.birthDate = birthDate; }
+    
+    public LocalDate getDebutDate() { return debutDate; }
+    public void setDebutDate(LocalDate debutDate) { this.debutDate = debutDate; }   
 
     public LocalTime getBirthTime() { return birthTime; }
     public void setBirthTime(LocalTime birthTime) { this.birthTime = birthTime; }

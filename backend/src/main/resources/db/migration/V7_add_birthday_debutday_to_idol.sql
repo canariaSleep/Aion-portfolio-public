@@ -1,0 +1,2 @@
+ALTER TABLE idol
+ADD COLUMN debut_date DATE;
