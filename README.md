@@ -1,84 +1,41 @@
-# Heartbeat_note
+﻿# Aion - Personal Life Management System
 
-## 概要
-一生使用できるライフマネジメントアプリ
+目標・プロジェクト・タスク・スケジュール・活動記録を一元管理する個人向けライフマネジメントアプリケーションです。
 
-## 目的
-ータスク管理
-ープロジェクト管理
-ー目標管理
-ー習慣管理
-ーカレンダー
+## 主な機能
 
-## 技術スタック
+- **Dashboard**：タスク・目標・進捗の概要表示
+- **Calendar**：目標、プロジェクト、タスクの期限や予定の表示
+- **Goals**：目標・プロジェクト・タスクの階層管理
+- **Projects**：プロジェクトの登録・管理
+- **Tasks**：タスクの登録、期限・優先度の管理
+- **Idols**：人物・グループ情報の管理
+- **Activities**：ライブ・イベントなどの活動記録、費用管理
 
-Frontend
-- Next.js
-- TypeScript
-- Tailwind CSS
+## Technology Stack
 
-Backend
-- Spring Boot
+| Category | Technology |
+|---|---|
+| Frontend | Next.js 16.5.3, React 19, TypeScript |
+| Styling | Tailwind CSS 4 |
+| Backend | Java 21, Spring Boot 4.0.7 |
+| Database | PostgreSQL 16 |
+| ORM | Spring Data JPA / Hibernate |
+| Migration | Flyway |
+| Build | Gradle, npm |
+| Container | Docker Compose |
 
-Database
-- PostgreSQL
+## Architecture
 
-## 開発目標
-
-v0.1
--task
--goal
--project
-
-v0.2
--habit
--calender
-
-v1.0
-日常利用
-
-# Aion
-
-Personal Life Management System.
-
-## Tech Stack
-
-### Backend
-- Java 21
-- Spring Boot 4.0.7
-
-### Database
-- PostgreSQL 16
-- Flyway
-
-### Frontend
-- Next.js
-- TypeScript
-- Tailwind CSS
-
-## Development
-
-Start PostgreSQL:
-
-```bash
-docker compose up -d
-
-
-2026/08/05 15:37
-## Current Status
-
-### Backend
-- Spring Boot 4.1.0
-- Java 26
-- PostgreSQL 16
-- Flyway migration
-- Docker compose
-
-### Database
-- User management
-- Goal management
-- Project management
-- Task management
-- Research management
-- Favorite activity management
-- Audit log
+```text
+Browser
+  |
+Next.js / React / TypeScript
+  |
+REST API
+  |
+Spring Boot
+  |
+Spring Data JPA / Hibernate
+  |
+PostgreSQL

@@ -2,6 +2,9 @@
 
 import { useState, useEffect } from 'react';
 
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL || 'https://aion-backend-2fgt.onrender.com';
+
 export type ActivityType = 'LIVE' | 'EVENT' | 'GOODS' | 'MEDIA' | 'OTHER';
 
 export interface Idol {
@@ -51,7 +54,7 @@ export default function ActivitiesPage() {
   const fetchActivities = async () => {
     try {
       setIsLoading(true);
-      const res = await fetch('http://192.168.150.157:8080/api/favorite-activities');
+      const res = await fetch(`${API_BASE_URL}/api/favorite-activities`);
       if (res.ok) {
         const data = await res.json();
         setActivities(data);
@@ -65,7 +68,7 @@ export default function ActivitiesPage() {
 
   const fetchIdols = async () => {
     try {
-      const res = await fetch('http://192.168.150.157:8080/api/idols');
+      const res = await fetch(`${API_BASE_URL}/api/idols`);
       if (res.ok) {
         const data = await res.json();
         setIdols(data);
@@ -97,12 +100,12 @@ export default function ActivitiesPage() {
     if (!name.trim()) return;
 
     try {
-      let url = 'http://192.168.150.157:8080/api/favorite-activities';
+      let url = `${API_BASE_URL}/api/favorite-activities`;
       let method = 'POST';
       let payload: Record<string, unknown> = {};
 
       if (editingActivity) {
-        url = `http://192.168.150.157:8080/api/favorite-activities/${editingActivity.favoriteActivityId}`;
+        url = `${API_BASE_URL}/api/favorite-activities/${editingActivity.favoriteActivityId}`;
         method = 'PUT';
         payload = {
           name,
@@ -147,7 +150,7 @@ export default function ActivitiesPage() {
   const handleDelete = async (id: string) => {
     if (!confirm('本当にこの活動記録を削除しますか？')) return;
     try {
-      const res = await fetch(`http://192.168.150.157:8080/api/favorite-activities/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE_URL}/api/favorite-activities/${id}`, { method: 'DELETE' });
       if (res.ok) fetchActivities();
     } catch (error) {
       console.error('Error deleting activity:', error);

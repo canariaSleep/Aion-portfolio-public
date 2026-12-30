@@ -3,6 +3,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL || 'https://aion-backend-2fgt.onrender.com';
+
 const FullCalendarClient = dynamic(
   () => import('@/components/FullCalendarClient'),
   { ssr: false }
@@ -52,10 +55,10 @@ export default function CalendarPage() {
     try {
       setIsLoading(true);
       const [goalsRes, schedulesRes, activitiesRes, idolsRes] = await Promise.all([
-        fetch(`http://192.168.150.157:8080/api/goals?userId=${currentUserId}`),
-        fetch(`http://192.168.150.157:8080/api/schedules?userId=${currentUserId}`),
-        fetch(`http://192.168.150.157:8080/api/favorite-activities`),
-        fetch(`http://192.168.150.157:8080/api/idols`)
+        fetch(`${API_BASE_URL}/api/goals?userId=${currentUserId}`),
+        fetch(`${API_BASE_URL}/api/schedules?userId=${currentUserId}`),
+        fetch(`${API_BASE_URL}/api/favorite-activities`),
+        fetch(`${API_BASE_URL}/api/idols`)
       ]);
 
       if (goalsRes.ok) setGoals(await goalsRes.json());
@@ -236,7 +239,7 @@ export default function CalendarPage() {
           idolId: selectedIdolId || null,
           userId: currentUserId,
         };
-        await fetch('http://192.168.150.157:8080/api/favorite-activities', {
+        await fetch(`${API_BASE_URL}/api/favorite-activities`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
@@ -248,7 +251,7 @@ export default function CalendarPage() {
           location: location || null,
           userId: currentUserId,
         };
-        await fetch('http://192.168.150.157:8080/api/schedules', {
+        await fetch(`${API_BASE_URL}/api/schedules`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
@@ -271,11 +274,11 @@ export default function CalendarPage() {
 
       let url = '';
       if (type === 'FAVORITE_ACTIVITY') {
-        url = `http://192.168.150.157:8080/api/favorite-activities/${rawId}`;
+        url = `${API_BASE_URL}/api/favorite-activities/${rawId}`;
       } else if (type === 'SCHEDULE') {
-        url = `http://192.168.150.157:8080/api/schedules/${rawId}`;
+        url = `${API_BASE_URL}/api/schedules/${rawId}`;
       } else if (type === 'GOAL') {
-        url = `http://192.168.150.157:8080/api/goals/${rawId}`;
+        url = `${API_BASE_URL}/api/goals/${rawId}`;
       }
 
       if (url) {

@@ -2,6 +2,9 @@
 
 import { useState, useEffect } from 'react';
 
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL || 'https://aion-backend-2fgt.onrender.com';
+
 // 型定義
 interface Task {
   taskId: string;
@@ -72,7 +75,7 @@ export default function GoalsPage() {
   const fetchGoalsHierarchy = async () => {
     try {
       setIsLoading(true);
-      const res = await fetch(`http://192.168.150.157:8080/api/goals?userId=${currentUserId}`);
+      const res = await fetch(`${API_BASE_URL}/api/goals?userId=${currentUserId}`);
       if (res.ok) {
         const data = await res.json();
         setGoals(data);
@@ -105,7 +108,7 @@ export default function GoalsPage() {
 
     // APIへ更新送信
     try {
-      await fetch(`http://192.168.150.157:8080/api/tasks/${task.taskId}`, {
+      await fetch(`${API_BASE_URL}/api/tasks/${task.taskId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -129,8 +132,8 @@ export default function GoalsPage() {
     try {
       const isEdit = !!editingGoal;
       const url = isEdit
-        ? `http://192.168.150.157:8080/api/goals/${editingGoal.goalId}`
-        : 'http://192.168.150.157:8080/api/goals';
+        ? `${API_BASE_URL}/api/goals/${editingGoal.goalId}`
+        : `${API_BASE_URL}/api/goals`;
       const method = isEdit ? 'PUT' : 'POST';
 
       const payload = {
@@ -163,8 +166,8 @@ export default function GoalsPage() {
     try {
       const isEdit = !!editingProject;
       const url = isEdit
-        ? `http://192.168.150.157:8080/api/projects/${editingProject.projectId}`
-        : 'http://192.168.150.157:8080/api/projects';
+        ? `${API_BASE_URL}/api/projects/${editingProject.projectId}`
+        : `${API_BASE_URL}/api/projects`;
       const method = isEdit ? 'PUT' : 'POST';
 
       const payload = {
@@ -198,8 +201,8 @@ export default function GoalsPage() {
     try {
       const isEdit = !!editingTask;
       const url = isEdit
-        ? `http://192.168.150.157:8080/api/tasks/${editingTask.taskId}`
-        : 'http://192.168.150.157:8080/api/tasks';
+        ? `${API_BASE_URL}/api/tasks/${editingTask.taskId}`
+        : `${API_BASE_URL}/api/tasks`;
       const method = isEdit ? 'PUT' : 'POST';
 
       const payload = {
@@ -281,7 +284,7 @@ export default function GoalsPage() {
   const handleDeleteGoal = async (goalId: string) => {
     if (!confirm('本当に削除しますか？')) return;
     try {
-      const res = await fetch(`http://192.168.150.157:8080/api/goals/${goalId}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE_URL}/api/goals/${goalId}`, { method: 'DELETE' });
       if (res.ok) fetchGoalsHierarchy();
     } catch (error) {
       console.error('Error deleting goal:', error);
@@ -291,7 +294,7 @@ export default function GoalsPage() {
   const handleDeleteProject = async (projectId: string) => {
     if (!confirm('本当に削除しますか？')) return;
     try {
-      const res = await fetch(`http://192.168.150.157:8080/api/projects/${projectId}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE_URL}/api/projects/${projectId}`, { method: 'DELETE' });
       if (res.ok) fetchGoalsHierarchy();
     } catch (error) {
       console.error('Error deleting project:', error);
@@ -301,7 +304,7 @@ export default function GoalsPage() {
   const handleDeleteTasks = async (taskId: string) => {
     if (!confirm('本当に削除しますか？')) return;
     try {
-      const res = await fetch(`http://192.168.150.157:8080/api/tasks/${taskId}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE_URL}/api/tasks/${taskId}`, { method: 'DELETE' });
       if (res.ok) fetchGoalsHierarchy();
     } catch (error) {
       console.error('Error deleting task:', error);
