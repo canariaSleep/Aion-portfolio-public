@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from 'react';
 
-const API_BASE_URL = 'https://aion-backend-2fgt.onrender.com';
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL || 'https://aion-backend-2fgt.onrender.com';
 
 export interface IdolGroup {
   groupId: string;

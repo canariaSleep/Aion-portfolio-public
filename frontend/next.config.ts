@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    root: process.cwd(),
+  },
   // FullCalendar 用のトランスパイル設定（元々の設定）
   transpilePackages: [
     '@fullcalendar/common',
@@ -11,12 +14,12 @@ const nextConfig: NextConfig = {
     '@fullcalendar/timegrid',
   ],
 
-  // バックエンド (Spring Boot) へのプロキシ設定（今回追加した設定）
+  // バックエンド (Spring Boot) へのプロキシ設定
   async rewrites() {
     return [
       {
         source: '/api/:path*',
-        destination: 'http://192.168.150.157:8080/api/:path*',
+        destination: 'http://localhost:8080/api/:path*',
       },
     ];
   },
